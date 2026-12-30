@@ -29,6 +29,6 @@
   "magpie": {
     "maxConcurrency": 4,
     "name": "混元翻译",
-    "icon": "https://github.com/Jirentian/magpie-translate/blob/main/icon.png"
+    "icon": "https://raw.githubusercontent.com/Jirentian/magpie-translate/main/icon.png"
   }
 }

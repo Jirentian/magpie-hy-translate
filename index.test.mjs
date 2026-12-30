@@ -619,22 +619,28 @@ describe("errorResponse", () => {
 });
 
 describe("declared models", () => {
-  test("every scene and style is a model", async () => {
+  test("exposes exactly the four models", async () => {
     const plugin = await TxhyTranslateAuthPlugin({});
     const cfg = {};
     await plugin.config(cfg);
     const models = cfg.provider["txhy-translate"].models;
-    expect(Object.keys(models)).toHaveLength(36);
-    for (const key of [
+    expect(Object.keys(models).sort()).toEqual([
       "hy",
       "hy:selection",
-      "hy:word",
       "hy:sidebar",
-      "hy:selection@academic",
-      "hy@legal",
-    ]) {
-      expect(models[key]).toBeTruthy();
-    }
+      "hy:word",
+    ]);
+    expect(models.hy.name).toBe("翻译（网页）");
+    expect(models["hy:selection"].name).toBe("翻译（词组）");
+    expect(models["hy:word"].name).toBe("翻译（单词）");
+    expect(models["hy:sidebar"].name).toBe("翻译（对话）");
+  });
+
+  test("each model id maps to its scene", () => {
+    expect(parseModelRef("hy").scene).toBe(SCENES.auto);
+    expect(parseModelRef("hy:selection").scene).toBe(SCENES.selection);
+    expect(parseModelRef("hy:word").scene).toBe(SCENES.word);
+    expect(parseModelRef("hy:sidebar").scene).toBe(SCENES.sidebar);
   });
 });
 

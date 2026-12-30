@@ -46,26 +46,6 @@ const SCENES = {
   sidebar: "web_sidebar",
 };
 
-/** Display names for the scene variants, used to name the declared models. */
-const SCENE_LABELS = {
-  auto: "网页",
-  selection: "划词",
-  word: "单词",
-  sidebar: "侧边栏",
-};
-
-/** Display names for the style variants, used to name the declared models. */
-const STYLE_LABELS = {
-  academic: "论文",
-  casual: "口语",
-  science: "科普",
-  business: "商务",
-  news: "新闻",
-  promo: "营销",
-  novel: "小说",
-  legal: "法律",
-};
-
 /** Translation styles accepted as the optional `style` field (UI names). */
 const STYLES = new Set([
   "default", "academic", "casual", "science", "business", "news", "promo",
@@ -810,22 +790,19 @@ const TxhyTranslateAuthPlugin = async ({ client }) => {
     return c;
   };
 
-  // Every scene and style is declared as its own model, so magpie can route
-  // `<provider>/<model>` to it and list it in the picker.
+  // The models this plugin exposes; magpie routes `<provider>/<model>` by these
+  // keys and lists them in the picker.
   const model = (name) => ({
     name,
     limit: { context: LIMITS.maxChars, output: LIMITS.maxChars },
     tool_call: false,
   });
-  const models = {};
-  for (const [sceneKey, sceneLabel] of Object.entries(SCENE_LABELS)) {
-    const key = sceneKey === "auto" ? "hy" : `hy:${sceneKey}`;
-    models[key] = model(`腾讯 Hy 翻译（${sceneLabel}）`);
-    for (const style of STYLES) {
-      if (style === "default") continue;
-      models[`${key}@${style}`] = model(`腾讯 Hy 翻译（${sceneLabel} · ${STYLE_LABELS[style]}）`);
-    }
-  }
+  const models = {
+    hy: model("翻译（网页）"),
+    "hy:selection": model("翻译（词组）"),
+    "hy:word": model("翻译（单词）"),
+    "hy:sidebar": model("翻译（对话）"),
+  };
 
   return {
     config: async (cfg) => {
