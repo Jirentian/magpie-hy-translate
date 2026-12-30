@@ -808,7 +808,7 @@ const TxhyTranslateAuthPlugin = async ({ client }) => {
     config: async (cfg) => {
       cfg.provider ??= {};
       cfg.provider[PROVIDER] ??= {
-        name: "腾讯 Hy 翻译",
+        name: "混元翻译",
         npm: "@ai-sdk/openai-compatible", // chat completions
         api: BASE,
         models,
@@ -937,7 +937,7 @@ const TxhyTranslateAuthPlugin = async ({ client }) => {
         const auth = await getAuth();
         if (!auth) return { windows: [] };
         return {
-          plan: "腾讯 Hy 翻译（免费匿名）",
+          plan: "匿名",
           user: auth.metadata?.userId ?? auth.key,
           windows: [],
         };
